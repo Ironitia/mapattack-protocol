@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "tenant",
+    "device",
+    "seq",
+    "status",
+    "reason"
+  ],
+  "properties": {
+    "version": {
+      "const": "marp/1-preview"
+    },
+    "tenant": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._-]{1,64}$"
+    },
+    "device": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._-]{1,64}$"
+    },
+    "seq": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "enum": [
+        "simulated",
+        "ignored",
+        "rejected"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,64}$"
+    },
+    "ip": {
+      "type": "string",
+      "oneOf": [
+        {
+          "format": "ipv4"
+        },
+        {
+          "format": "ipv6"
+        }
+      ]
+    },
+    "action": {
+      "enum": [
+        "block",
+        "unblock"
+      ]
+    },
+    "kill_states": {
+      "type": "boolean"
+    },
+    "expires_at": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "simulated"
+      }
+    }
+  },
+  "then": {
+    "if": {"properties": {"action": {"const": "unblock"}}},
+    "then": {"properties": {"kill_states": {"const": false}}},
+    "required": [
+      "ip",
+      "action",
+      "kill_states",
+      "expires_at"
+    ],
+    "properties": {
+      "reason": {"const": "preview_only"},
+      "seq": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    }
+  },
+  "else": {
+    "if": {"properties": {"status": {"const": "ignored"}}},
+    "then": {"properties": {"seq": {"type": "integer"}}},
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "ip"
+          ]
+        },
+        {
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "required": [
+            "kill_states"
+          ]
+        },
+        {
+          "required": [
+            "expires_at"
+          ]
+        }
+      ]
+    }
+  }
+}

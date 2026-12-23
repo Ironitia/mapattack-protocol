@@ -1,0 +1,4 @@
+{"version":"marp/1-preview","tenant":"demo","device":"edge-a","seq":1,"issued_at":1800000000,"ttl":120,"action":"block","ip":"192.0.2.17","kill_states":true}
+{"version":"marp/1-preview","tenant":"demo","device":"edge-a","seq":2,"issued_at":1800000000,"ttl":120,"action":"block","ip":"2001:db8:2::7","kill_states":false}
+{"version":"marp/1-preview","tenant":"demo","device":"edge-a","seq":3,"issued_at":1800000000,"ttl":120,"action":"block","ip":"198.51.100.15","kill_states":true}
+{"version":"marp/1-preview","tenant":"demo","device":"edge-a","seq":4,"issued_at":1800000000,"ttl":120,"action":"unblock","ip":"192.0.2.17","kill_states":false}
