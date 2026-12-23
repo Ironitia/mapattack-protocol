@@ -42,9 +42,21 @@ A network session uses outbound TLS 1.3 with mutual authentication; the server
 must bind the client certificate to the tenant/device and authorize the stream.
 Never send a key, pairing token or password over this protocol.
 
+## Optional lab identity profile
+
+Manual enrollment is out of band. Use one self-signed P-256 client certificate
+per device, SHA-256 signature, CA false, digitalSignature, clientAuth only and
+one URI SAN `urn:mapattack:TENANT:DEVICE` (case sensitive, same identifiers as
+on the wire). Limit validity to 90 days. The operator checks the SHA-256
+fingerprint of the DER leaf through an independent trusted channel.
+Pin the exact client leaf in the tenant registry. Recheck expiry, revocation
+and tenant status at verification time. An uploaded certificate is not proof
+of key possession. Validate the server independently. Use a fresh key for
+rotation. This does not change the marp/1-preview decision or receipt schema.
+
 ## Limits
 
-No persistent cursor, bulk replacement, certificate enrollment, policy server,
+No persistent cursor, bulk replacement, automatic certificate enrollment, policy server,
 or enforcement in this preview. Discard session state on disconnect.
 Production needs persistent replay protection, authenticated reconciliation
 after gaps/restart, revocation, per-device capabilities and independent local
